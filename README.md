@@ -21,6 +21,23 @@ npm run build      # tsc -b && vite build  →  dist/
 npm run preview    # serves dist/ at http://localhost:4173
 ```
 
+## Live site
+
+The site is deployed with GitHub Pages at **https://jagadesh2507.github.io/deepstack/**.
+
+Every push to `main` builds and publishes through `.github/workflows/deploy.yml`:
+
+- `npm run build:pages` builds with `base: /deepstack/` for project-page hosting
+- `dist/index.html` is copied to `dist/404.html`, so deep links such as `/deepstack/question/closures` load the app
+- the build is uploaded and published with the official GitHub Pages actions
+
+To build and inspect the Pages variant locally:
+
+```bash
+npm run build:pages
+npx vite preview --mode ghpages   # http://localhost:4173/deepstack/
+```
+
 ## What is inside
 
 | Track | Questions |

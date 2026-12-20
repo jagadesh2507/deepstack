@@ -1,7 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+// `vite build --mode ghpages` produces a bundle for GitHub Pages project hosting
+// at https://<user>.github.io/deepstack/. Regular dev, build and preview runs
+// keep the site at the root path.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'ghpages' ? '/deepstack/' : '/',
   plugins: [react()],
   server: { port: 5173 },
   build: {
@@ -13,4 +17,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
