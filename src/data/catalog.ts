@@ -1,0 +1,321 @@
+import type { Category, Group } from './types'
+
+export const groups: Group[] = [
+  { id: 'programming-languages', name: 'Programming Languages' },
+  { id: 'dotnet', name: '.NET Development' },
+  { id: 'databases', name: 'Databases' },
+  { id: 'frontend', name: 'Frontend Development' },
+  { id: 'backend', name: 'Backend Development' },
+  { id: 'system-design', name: 'System Design' },
+  { id: 'devops', name: 'DevOps and Cloud' },
+  { id: 'networking', name: 'Networking and Security' },
+  { id: 'cs', name: 'Computer Science' },
+]
+
+export const categories: Category[] = [
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    group: 'programming-languages',
+    icon: 'braces',
+    blurb: 'The language of the web: closures, the event loop, prototypes and the parts interviewers probe.',
+    topics: [
+      { id: 'js-fundamentals', name: 'Fundamentals', description: 'Scope, types, equality and coercion.' },
+      { id: 'js-closures', name: 'Closures and Functions', description: 'Lexical scope, this-binding and higher-order functions.' },
+      { id: 'js-async', name: 'Async JavaScript', description: 'Promises, async/await and the event loop.' },
+      { id: 'js-dom', name: 'DOM and Browser', description: 'Events, rendering and browser storage.' },
+    ],
+  },
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    group: 'programming-languages',
+    icon: 'file-code',
+    blurb: 'Static types on top of JavaScript: narrowing, generics and type-level design.',
+    topics: [
+      { id: 'ts-types', name: 'Type System', description: 'Interfaces, unions, narrowing and unknown.' },
+      { id: 'ts-generics', name: 'Generics and Utility Types', description: 'Reusable, type-safe abstractions.' },
+    ],
+  },
+  {
+    id: 'csharp',
+    name: 'C# and .NET',
+    group: 'dotnet',
+    icon: 'hash',
+    blurb: 'From value types and LINQ to the ASP.NET Core pipeline and EF Core performance.',
+    topics: [
+      { id: 'csharp-fundamentals', name: 'C# Fundamentals', description: 'Types, equality, strings and language semantics.' },
+      { id: 'oop', name: 'OOP', description: 'Abstraction, inheritance and polymorphism.' },
+      { id: 'solid', name: 'SOLID', description: 'Object-oriented design principles in practice.' },
+      { id: 'collections', name: 'Collections', description: 'Choosing and understanding .NET collections.' },
+      { id: 'generics', name: 'Generics', description: 'Constraints, variance and reusable APIs.' },
+      { id: 'delegates', name: 'Delegates and Events', description: 'Function types, events and expression trees.' },
+      { id: 'linq', name: 'LINQ', description: 'Deferred execution and query composition.' },
+      { id: 'async', name: 'Async/await', description: 'Tasks, state machines and async pitfalls.' },
+      { id: 'gc', name: 'Garbage Collection', description: 'Generations, LOH and allocation pressure.' },
+      { id: 'memory', name: 'Memory Management', description: 'IDisposable, finalizers and leaks.' },
+      { id: 'di', name: 'Dependency Injection', description: 'Lifetimes and container design.' },
+      { id: 'aspnet-core', name: 'ASP.NET Core', description: 'Hosting, configuration and request handling.' },
+      { id: 'middleware', name: 'Middleware', description: 'The request pipeline and ordering.' },
+      { id: 'web-api', name: 'Web API', description: 'Controllers, binding and API conventions.' },
+      { id: 'ef-core', name: 'Entity Framework Core', description: 'Tracking, queries and migrations.' },
+      { id: 'nhibernate', name: 'NHibernate', description: 'Session management and mapping.' },
+    ],
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    group: 'databases',
+    icon: 'table',
+    blurb: 'Relational thinking: joins, indexes, isolation levels and execution plans.',
+    topics: [
+      { id: 'sql-fundamentals', name: 'Fundamentals', description: 'NULLs, grouping and set-based thinking.' },
+      { id: 'joins', name: 'Joins', description: 'INNER, OUTER, semi and anti joins.' },
+      { id: 'indexes', name: 'Indexes', description: 'Clustered, covering and composite indexes.' },
+      { id: 'stored-procedures', name: 'Stored Procedures', description: 'Procedures, functions and parameterisation.' },
+      { id: 'transactions', name: 'Transactions', description: 'ACID and atomicity in practice.' },
+      { id: 'isolation', name: 'Isolation Levels', description: 'Read phenomena and isolation trade-offs.' },
+      { id: 'locks', name: 'Locks and Deadlocks', description: 'Blocking, deadlock detection and prevention.' },
+      { id: 'optimization', name: 'Query Optimization', description: 'Sargability, statistics and rewrites.' },
+      { id: 'execution-plans', name: 'Execution Plans', description: 'Reading plans and finding the real cost.' },
+    ],
+  },
+  {
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    group: 'databases',
+    icon: 'database',
+    blurb: 'MVCC, JSONB, index types and the operational details that matter at scale.',
+    topics: [
+      { id: 'pg-fundamentals', name: 'Fundamentals', description: 'Architecture and core behaviour.' },
+      { id: 'pg-indexes', name: 'Indexes', description: 'B-tree, GIN, GiST and partial indexes.' },
+      { id: 'pg-jsonb', name: 'JSONB', description: 'Document data inside a relational database.' },
+      { id: 'pg-transactions', name: 'Transactions and MVCC', description: 'Snapshots, vacuum and isolation.' },
+      { id: 'pg-performance', name: 'Performance', description: 'EXPLAIN ANALYZE, pooling and tuning.' },
+    ],
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    group: 'databases',
+    icon: 'cylinder',
+    blurb: 'InnoDB internals, clustered primary keys, locking and query tuning.',
+    topics: [
+      { id: 'mysql-fundamentals', name: 'Fundamentals', description: 'Storage engines and schema basics.' },
+      { id: 'mysql-indexes', name: 'Indexes', description: 'Clustered indexes and the optimizer.' },
+      { id: 'mysql-transactions', name: 'Transactions', description: 'Repeatable read and gap locks.' },
+      { id: 'mysql-performance', name: 'Performance', description: 'EXPLAIN, slow queries and replication.' },
+    ],
+  },
+  {
+    id: 'oracle',
+    name: 'Oracle',
+    group: 'databases',
+    icon: 'layers',
+    blurb: 'PL/SQL, execution plans and Oracle-specific tuning. Expansion point.',
+    planned: true,
+    topics: [
+      { id: 'oracle-fundamentals', name: 'Fundamentals', description: 'Schemas, PL/SQL and architecture.' },
+      { id: 'oracle-performance', name: 'Performance', description: 'AWR, hints and plans.' },
+    ],
+  },
+  {
+    id: 'react',
+    name: 'React',
+    group: 'frontend',
+    icon: 'atom',
+    blurb: 'Rendering, hooks, state design and the performance questions that follow.',
+    topics: [
+      { id: 'react-fundamentals', name: 'Fundamentals', description: 'Rendering model and reconciliation.' },
+      { id: 'react-hooks', name: 'Hooks', description: 'Effects, memoisation and custom hooks.' },
+      { id: 'react-state', name: 'State Management', description: 'Local, lifted and shared state.' },
+      { id: 'react-performance', name: 'Performance', description: 'Re-renders, memo and profiling.' },
+    ],
+  },
+  {
+    id: 'htmlcss',
+    name: 'HTML and CSS',
+    group: 'frontend',
+    icon: 'layout',
+    blurb: 'Semantics, layout systems and accessibility. Expansion point.',
+    planned: true,
+    topics: [
+      { id: 'html-semantics', name: 'Semantic HTML', description: 'Meaningful markup and accessibility.' },
+      { id: 'css-layout', name: 'CSS Layout', description: 'Flexbox, grid and responsive design.' },
+    ],
+  },
+  {
+    id: 'backend',
+    name: 'Backend and APIs',
+    group: 'backend',
+    icon: 'server',
+    blurb: 'REST, HTTP semantics, microservices, messaging and concurrency.',
+    topics: [
+      { id: 'rest', name: 'REST APIs', description: 'Resource design and HTTP semantics.' },
+      { id: 'http', name: 'HTTP', description: 'Methods, status codes and caching.' },
+      { id: 'microservices', name: 'Microservices', description: 'Boundaries, sagas and resilience.' },
+      { id: 'caching', name: 'Caching', description: 'Strategies, invalidation and stampedes.' },
+      { id: 'messaging', name: 'RabbitMQ and Messaging', description: 'Queues, exchanges and delivery guarantees.' },
+      { id: 'concurrency', name: 'Concurrency', description: 'Races, locks and idempotency.' },
+    ],
+  },
+  {
+    id: 'patterns',
+    name: 'Design Patterns',
+    group: 'backend',
+    icon: 'boxes',
+    blurb: 'Patterns as vocabulary: when they simplify a design and when they add noise.',
+    topics: [
+      { id: 'patterns-creational', name: 'Creational', description: 'Factories, builders and singletons.' },
+      { id: 'patterns-behavioural', name: 'Behavioural', description: 'Strategy, observer and command.' },
+      { id: 'patterns-architectural', name: 'Architectural', description: 'Repository, unit of work and CQRS.' },
+    ],
+  },
+  {
+    id: 'system-design',
+    name: 'System Design',
+    group: 'system-design',
+    icon: 'network',
+    blurb: 'Scalability, consistency, caching and the trade-offs behind real architectures.',
+    topics: [
+      { id: 'sd-fundamentals', name: 'Fundamentals', description: 'Requirements, estimation and trade-offs.' },
+      { id: 'sd-scalability', name: 'Scalability', description: 'Load balancing, sharding and replication.' },
+      { id: 'sd-caching', name: 'Caching', description: 'Layers, eviction and invalidation.' },
+      { id: 'sd-messaging', name: 'Messaging', description: 'Queues, streams and delivery semantics.' },
+      { id: 'sd-distributed', name: 'Distributed Systems', description: 'CAP, consensus and failure modes.' },
+    ],
+  },
+  {
+    id: 'git',
+    name: 'Git and GitHub',
+    group: 'devops',
+    icon: 'git-branch',
+    blurb: 'History, branching and the recovery commands that save a release.',
+    topics: [
+      { id: 'git-fundamentals', name: 'Fundamentals', description: 'Commits, refs and the object model.' },
+      { id: 'git-workflows', name: 'Workflows', description: 'Rebase, merge and collaboration.' },
+    ],
+  },
+  {
+    id: 'docker',
+    name: 'Docker',
+    group: 'devops',
+    icon: 'container',
+    blurb: 'Images, layers and running services reliably outside your laptop.',
+    topics: [
+      { id: 'docker-fundamentals', name: 'Fundamentals', description: 'Images, containers and layers.' },
+      { id: 'docker-compose', name: 'Compose', description: 'Multi-service local environments.' },
+    ],
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    group: 'devops',
+    icon: 'terminal',
+    blurb: 'Processes, permissions and debugging a production host. Expansion point.',
+    planned: true,
+    topics: [
+      { id: 'linux-processes', name: 'Processes', description: 'Signals, jobs and resource usage.' },
+      { id: 'linux-networking', name: 'Networking Tools', description: 'ss, curl, tcpdump and DNS.' },
+    ],
+  },
+  {
+    id: 'kubernetes',
+    name: 'Kubernetes',
+    group: 'devops',
+    icon: 'ship',
+    blurb: 'Deployments, services and operating workloads. Expansion point.',
+    planned: true,
+    topics: [
+      { id: 'k8s-workloads', name: 'Workloads', description: 'Pods, deployments and jobs.' },
+      { id: 'k8s-networking', name: 'Networking', description: 'Services, ingress and DNS.' },
+    ],
+  },
+  {
+    id: 'azure',
+    name: 'Azure',
+    group: 'devops',
+    icon: 'cloud',
+    blurb: 'App Service, AKS and managed data services. Expansion point.',
+    planned: true,
+    topics: [{ id: 'azure-core', name: 'Core Services', description: 'Compute, storage and identity.' }],
+  },
+  {
+    id: 'aws',
+    name: 'AWS',
+    group: 'devops',
+    icon: 'cloud',
+    blurb: 'EC2, S3, Lambda and IAM fundamentals. Expansion point.',
+    planned: true,
+    topics: [{ id: 'aws-core', name: 'Core Services', description: 'Compute, storage and networking.' }],
+  },
+  {
+    id: 'cicd',
+    name: 'CI/CD',
+    group: 'devops',
+    icon: 'workflow',
+    blurb: 'Pipelines, artefacts and safe delivery. Expansion point.',
+    planned: true,
+    topics: [{ id: 'cicd-pipelines', name: 'Pipelines', description: 'Build, test and deploy stages.' }],
+  },
+  {
+    id: 'networking',
+    name: 'Networking and Security',
+    group: 'networking',
+    icon: 'shield',
+    blurb: 'DNS, TCP, TLS, authentication and the web security bugs that keep happening.',
+    topics: [
+      { id: 'dns', name: 'DNS', description: 'Resolution, records and TTLs.' },
+      { id: 'tcp-ip', name: 'TCP/IP', description: 'Handshakes, ports and transport choice.' },
+      { id: 'http-net', name: 'HTTP and HTTPS', description: 'Versions, TLS and CORS.' },
+      { id: 'auth', name: 'Authentication', description: 'JWT, OAuth 2.0 and OpenID Connect.' },
+      { id: 'security', name: 'Web Security', description: 'Injection, XSS, CSRF and hardening.' },
+    ],
+  },
+  {
+    id: 'dsa',
+    name: 'Data Structures and Algorithms',
+    group: 'cs',
+    icon: 'binary',
+    blurb: 'Complexity and core structures, explained for practical interviews.',
+    topics: [
+      { id: 'dsa-complexity', name: 'Complexity', description: 'Big-O and reasoning about cost.' },
+      { id: 'dsa-structures', name: 'Data Structures', description: 'Arrays, hash maps and trees.' },
+    ],
+  },
+  {
+    id: 'os',
+    name: 'Operating Systems',
+    group: 'cs',
+    icon: 'cpu',
+    blurb: 'Processes, memory and scheduling. Expansion point.',
+    planned: true,
+    topics: [
+      { id: 'os-processes', name: 'Processes and Threads', description: 'Scheduling and context switching.' },
+      { id: 'os-memory', name: 'Memory', description: 'Virtual memory and paging.' },
+    ],
+  },
+  {
+    id: 'db-internals',
+    name: 'Database Internals',
+    group: 'cs',
+    icon: 'hard-drive',
+    blurb: 'Pages, B-trees and write-ahead logging. Expansion point.',
+    planned: true,
+    topics: [{ id: 'db-storage', name: 'Storage Engines', description: 'B-trees, LSM trees and WAL.' }],
+  },
+]
+
+export const categoryById = new Map(categories.map((c) => [c.id, c]))
+
+export const categoryName = (id: string) => categoryById.get(id)?.name ?? id
+
+export const topicById = (categoryId: string, topicId: string) =>
+  categoryById.get(categoryId)?.topics.find((t) => t.id === topicId)
+
+export const topicName = (categoryId: string, topicId: string) =>
+  topicById(categoryId, topicId)?.name ?? topicId
+
+export const groupName = (id: string) => groups.find((g) => g.id === id)?.name ?? id
+
+export const categoriesInGroup = (groupId: string) => categories.filter((c) => c.group === groupId)
